@@ -1,13 +1,13 @@
-package com.coursework.library_lending;
+package com.coursework.gymfitness;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class LibraryLendingApplication {
+public class GymFitnessApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(LibraryLendingApplication.class, args);
+		SpringApplication.run(GymFitnessApplication.class, args);
 	}
 
 }

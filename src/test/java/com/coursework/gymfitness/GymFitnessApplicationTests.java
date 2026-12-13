@@ -1,10 +1,10 @@
-package com.coursework.library_lending;
+package com.coursework.gymfitness;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class LibraryLendingApplicationTests {
+class GymFitnessApplicationTests {
 
 	@Test
 	void contextLoads() {

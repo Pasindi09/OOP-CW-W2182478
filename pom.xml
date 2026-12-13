@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.coursework</groupId>
-	<artifactId>library-lending</artifactId>
+	<artifactId>gym-fitness</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name> gym-fitness</name>
+	<description>Gym and Fitness Management System</description>
 	<url/>
 	<licenses>
 		<license/>
