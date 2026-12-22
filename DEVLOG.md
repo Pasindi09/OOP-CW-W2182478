@@ -18,3 +18,13 @@ Date: 2026-12-20
   polymorphism.
 - Created three JUnit tests and successfully passed all four
   project tests.
+
+## Week 3 - Member Model
+
+Date: 2026-12-22
+
+- Created the Member class with private fields and constructors.
+- Established a HAS-A relationship with Membership.
+- Implemented getters and setters.
+- Added a JUnit test for member details.
+- Successfully passed all five project tests.
