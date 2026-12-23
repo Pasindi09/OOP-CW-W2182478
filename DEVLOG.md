@@ -36,3 +36,11 @@ Date: 2026-12-22
 - Created a JUnit test independently.
 - Corrected the expected email and assertion syntax.
 - Successfully passed all six project tests.
+
+### FitnessClass Model - 2026-12-23
+
+- Implemented FitnessClass with private fields,
+  constructors, getters and setters.
+- Used LocalDateTime to store the scheduled class time.
+- Established a HAS-A relationship with Trainer.
+- Created a unit test and verified seven passing tests.
