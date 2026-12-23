@@ -44,3 +44,11 @@ Date: 2026-12-22
 - Used LocalDateTime to store the scheduled class time.
 - Established a HAS-A relationship with Trainer.
 - Created a unit test and verified seven passing tests.
+
+### ClassBooking Model - 2026-12-23
+
+- Implemented ClassBooking with Member and FitnessClass
+  relationships.
+- Introduced BookingStatus enum to represent booking states.
+- Added a penalty field to support the no-show rule.
+- Created a unit test and verified eight passing tests.
