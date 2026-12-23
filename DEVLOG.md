@@ -28,3 +28,11 @@ Date: 2026-12-22
 - Implemented getters and setters.
 - Added a JUnit test for member details.
 - Successfully passed all five project tests.
+
+### Trainer Model - 2026-12-23
+
+- Implemented the Trainer class with private fields,
+  constructors, getters and setters.
+- Created a JUnit test independently.
+- Corrected the expected email and assertion syntax.
+- Successfully passed all six project tests.
