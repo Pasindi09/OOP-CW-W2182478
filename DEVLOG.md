@@ -59,3 +59,10 @@ Date: 2026-12-22
 - Defined reusable CRUD method signatures.
 - Used Optional to represent potentially missing entities.
 - Used generic types to avoid duplicate repository contracts.
+
+### Member Repository - 2026-12-24
+
+- Implemented MemberRepository using the generic CrudStore interface.
+- Used HashMap for in-memory CRUD operations.
+- Used Optional to handle missing members.
+- Added a save and retrieval test and verified nine passing tests.
