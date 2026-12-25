@@ -73,3 +73,11 @@ Date: 2026-12-22
 - Improved understanding of Optional and HashMap operations.
 - Corrected assertion and variable declaration errors.
 - Successfully passed all 13 project tests.
+
+### Trainer Repository - 2026-12-25
+
+- Created TrainerRepository using the generic CrudStore interface.
+- Implemented in-memory CRUD operations using HashMap.
+- Added five unit tests covering repository operations.
+- Corrected the delete test to save the trainer before deletion.
+- Successfully passed all 18 project tests.
