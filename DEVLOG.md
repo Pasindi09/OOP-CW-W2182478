@@ -66,3 +66,10 @@ Date: 2026-12-22
 - Used HashMap for in-memory CRUD operations.
 - Used Optional to handle missing members.
 - Added a save and retrieval test and verified nine passing tests.
+
+### Member Repository Testing - 2026-12-25
+
+- Added tests for missing members, listing, updating and deleting.
+- Improved understanding of Optional and HashMap operations.
+- Corrected assertion and variable declaration errors.
+- Successfully passed all 13 project tests.
