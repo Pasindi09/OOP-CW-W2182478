@@ -81,3 +81,11 @@ Date: 2026-12-22
 - Added five unit tests covering repository operations.
 - Corrected the delete test to save the trainer before deletion.
 - Successfully passed all 18 project tests.
+
+### FitnessClass Repository - 2026-12-25
+
+- Created FitnessClassRepository using CrudStore.
+- Implemented HashMap-based CRUD operations.
+- Added five repository tests.
+- Verified capacity updates and class deletion.
+- Successfully passed all 23 project tests.
