@@ -1,7 +1,5 @@
 package com.coursework.gymfitness.repository;
 
-import com.coursework.gymfitness.model.BasicMembership;
-import com.coursework.gymfitness.model.Member;
 import com.coursework.gymfitness.model.Trainer;
 import org.junit.jupiter.api.Test;
 
