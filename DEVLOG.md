@@ -89,3 +89,10 @@ Date: 2026-12-22
 - Added five repository tests.
 - Verified capacity updates and class deletion.
 - Successfully passed all 23 project tests.
+
+### ClassBooking Repository - 2026-12-25
+
+- Implemented ClassBookingRepository using CrudStore.
+- Completed in-memory CRUD operations using HashMap.
+- Added five repository tests, including booking status updates.
+- Successfully passed all 28 project tests.
