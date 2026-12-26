@@ -7,14 +7,19 @@ import com.coursework.gymfitness.model.Member;
 import com.coursework.gymfitness.model.BasicMembership;
 import com.coursework.gymfitness.model.PremiumMembership;
 import com.coursework.gymfitness.model.StudentMembership;
+import com.coursework.gymfitness.model.Trainer;
+import com.coursework.gymfitness.repository.TrainerRepository;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
 
     private final MemberRepository memberRepository;
+    private final TrainerRepository trainerRepository;
 
-    public DataInitializer(MemberRepository memberRepository) {
+
+    public DataInitializer(MemberRepository memberRepository,TrainerRepository trainerRepository) {
         this.memberRepository = memberRepository;
+        this.trainerRepository = trainerRepository;
     }
 
     @Override
@@ -26,13 +31,28 @@ public class DataInitializer implements CommandLineRunner {
         Member member4 = new Member(4L,"Emma","emma@example.com",new BasicMembership("Basic",3000));
         Member member5 = new Member(5L,"James","james@example.com",new PremiumMembership("Premium",5000));
 
+        Trainer trainer1 = new Trainer(1L,"David","david@example.com","Yoga");
+        Trainer trainer2 = new Trainer(2L,"Sarah","sarah@example.com","Boxing");
+        Trainer trainer3 = new Trainer(3L,"Michael","michael@example.com","Strength Training");
+        Trainer trainer4 = new Trainer(4L,"Olivia","olivia@example.com","Pilates");
+        Trainer trainer5 = new Trainer(5L,"Ryan","ryan@example.com","Cardio");
+
+
         memberRepository.save(member1);
         memberRepository.save(member2);
         memberRepository.save(member3);
         memberRepository.save(member4);
         memberRepository.save(member5);
 
+        trainerRepository.save(trainer1);
+        trainerRepository.save(trainer2);
+        trainerRepository.save(trainer3);
+        trainerRepository.save(trainer4);
+        trainerRepository.save(trainer5);
+
+
         System.out.println("Members loaded: " + memberRepository.findAll().size());
+        System.out.println("Trainers loaded: " + trainerRepository.findAll().size());
     }
 
 
