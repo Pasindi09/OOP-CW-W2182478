@@ -96,3 +96,10 @@ Date: 2026-12-22
 - Completed in-memory CRUD operations using HashMap.
 - Added five repository tests, including booking status updates.
 - Successfully passed all 28 project tests.
+
+### Member Sample Data - 2026-12-26
+
+- Created DataInitializer using CommandLineRunner.
+- Used constructor injection to access MemberRepository.
+- Added five sample members with different membership types.
+- Verified startup data and all 28 passing tests.
