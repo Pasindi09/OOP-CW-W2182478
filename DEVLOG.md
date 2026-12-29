@@ -130,3 +130,9 @@ Date: 2026-12-22
 - Created ConflictException for business rule conflicts.
 - Extended RuntimeException to implement unchecked exceptions.
 - Used super(message) to pass error messages to the parent class.
+
+### Global Exception Handling - 2026-12-29
+- Created ErrorResponse to provide structured error messages.
+- Implemented GlobalExceptionHandler using @RestControllerAdvice.
+- Mapped custom exceptions to HTTP 400, 404 and 409 status codes.
+- Used ResponseEntity to return error messages and HTTP statuses.
