@@ -12,6 +12,9 @@ import com.coursework.gymfitness.repository.TrainerRepository;
 import com.coursework.gymfitness.model.FitnessClass;
 import com.coursework.gymfitness.repository.FitnessClassRepository;
 import java.time.LocalDateTime;
+import com.coursework.gymfitness.model.ClassBooking;
+import com.coursework.gymfitness.model.BookingStatus;
+import com.coursework.gymfitness.repository.ClassBookingRepository;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -19,13 +22,15 @@ public class DataInitializer implements CommandLineRunner {
     private final MemberRepository memberRepository;
     private final TrainerRepository trainerRepository;
     private final FitnessClassRepository fitnessClassRepository;
+    private final ClassBookingRepository classBookingRepository;
 
 
 
-    public DataInitializer(MemberRepository memberRepository,TrainerRepository trainerRepository,FitnessClassRepository fitnessClassRepository ) {
+    public DataInitializer(MemberRepository memberRepository,TrainerRepository trainerRepository,FitnessClassRepository fitnessClassRepository,ClassBookingRepository classBookingRepository ) {
         this.memberRepository = memberRepository;
         this.trainerRepository = trainerRepository;
         this.fitnessClassRepository= fitnessClassRepository;
+        this.classBookingRepository = classBookingRepository;
     }
 
     @Override
@@ -58,6 +63,13 @@ public class DataInitializer implements CommandLineRunner {
         LocalDateTime in5days = LocalDateTime.now().plusDays(5);
         FitnessClass fitnessClass5 = new FitnessClass(5L,"Cardio",30,in5days,trainer5);
 
+        LocalDateTime bookingTime = LocalDateTime.now();
+        ClassBooking classBooking1 = new ClassBooking(1L, member1, fitnessClass1,bookingTime,0.0,BookingStatus.BOOKED );
+        ClassBooking classBooking2 = new ClassBooking(2L, member2, fitnessClass2,bookingTime,0.0,BookingStatus.BOOKED );
+        ClassBooking classBooking3 = new ClassBooking(3L, member3, fitnessClass3,bookingTime,0.0,BookingStatus.BOOKED );
+        ClassBooking classBooking4 = new ClassBooking(4L, member4, fitnessClass4,bookingTime,0.0,BookingStatus.CANCELLED );
+        ClassBooking classBooking5 = new ClassBooking(5L, member1, fitnessClass5,bookingTime,0.0,BookingStatus.BOOKED );
+
         memberRepository.save(member1);
         memberRepository.save(member2);
         memberRepository.save(member3);
@@ -76,10 +88,16 @@ public class DataInitializer implements CommandLineRunner {
         fitnessClassRepository.save(fitnessClass4);
         fitnessClassRepository.save(fitnessClass5);
 
+        classBookingRepository.save(classBooking1);
+        classBookingRepository.save(classBooking2);
+        classBookingRepository.save(classBooking3);
+        classBookingRepository.save(classBooking4);
+        classBookingRepository.save(classBooking5);
 
         System.out.println("Members loaded: " + memberRepository.findAll().size());
         System.out.println("Trainers loaded: " + trainerRepository.findAll().size());
         System.out.println("FitnessClasses loaded: " +  fitnessClassRepository.findAll().size());
+        System.out.println("ClassBookings loaded: " + classBookingRepository.findAll().size());
 
     }
 

@@ -115,3 +115,11 @@ Date: 2026-12-22
 - Assigned trainers to fitness classes.
 - Used LocalDateTime to generate future class schedules.
 - Implemented automatic fitness class data loading.
+
+### Class Booking Data Initialization - 2026-12-29
+- Injected ClassBookingRepository using constructor injection.
+- Created five sample class bookings.
+- Assigned existing members and fitness classes to bookings.
+- Added BOOKED and CANCELLED booking statuses.
+- Assigned multiple bookings to one member.
+- Successfully passed all 28 existing unit tests.
