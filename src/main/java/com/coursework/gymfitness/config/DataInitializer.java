@@ -9,17 +9,23 @@ import com.coursework.gymfitness.model.PremiumMembership;
 import com.coursework.gymfitness.model.StudentMembership;
 import com.coursework.gymfitness.model.Trainer;
 import com.coursework.gymfitness.repository.TrainerRepository;
+import com.coursework.gymfitness.model.FitnessClass;
+import com.coursework.gymfitness.repository.FitnessClassRepository;
+import java.time.LocalDateTime;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
 
     private final MemberRepository memberRepository;
     private final TrainerRepository trainerRepository;
+    private final FitnessClassRepository fitnessClassRepository;
 
 
-    public DataInitializer(MemberRepository memberRepository,TrainerRepository trainerRepository) {
+
+    public DataInitializer(MemberRepository memberRepository,TrainerRepository trainerRepository,FitnessClassRepository fitnessClassRepository ) {
         this.memberRepository = memberRepository;
         this.trainerRepository = trainerRepository;
+        this.fitnessClassRepository= fitnessClassRepository;
     }
 
     @Override
@@ -37,6 +43,20 @@ public class DataInitializer implements CommandLineRunner {
         Trainer trainer4 = new Trainer(4L,"Olivia","olivia@example.com","Pilates");
         Trainer trainer5 = new Trainer(5L,"Ryan","ryan@example.com","Cardio");
 
+        LocalDateTime tomorrow = LocalDateTime.now().plusDays(1);
+        FitnessClass fitnessClass1 = new FitnessClass(1L,"Yoga",20,tomorrow,trainer1);
+
+        LocalDateTime in2days = LocalDateTime.now().plusDays(2);
+        FitnessClass fitnessClass2 = new FitnessClass(2L,"Boxing",15,in2days,trainer2);
+
+        LocalDateTime in3days = LocalDateTime.now().plusDays(3);
+        FitnessClass fitnessClass3 = new FitnessClass(3L,"Strength Training",25,in3days,trainer3);
+
+        LocalDateTime in4days = LocalDateTime.now().plusDays(4);
+        FitnessClass fitnessClass4 = new FitnessClass(4L,"Pilates",10,in4days,trainer4);
+
+        LocalDateTime in5days = LocalDateTime.now().plusDays(5);
+        FitnessClass fitnessClass5 = new FitnessClass(5L,"Cardio",30,in5days,trainer5);
 
         memberRepository.save(member1);
         memberRepository.save(member2);
@@ -50,9 +70,17 @@ public class DataInitializer implements CommandLineRunner {
         trainerRepository.save(trainer4);
         trainerRepository.save(trainer5);
 
+        fitnessClassRepository.save(fitnessClass1);
+        fitnessClassRepository.save(fitnessClass2);
+        fitnessClassRepository.save(fitnessClass3);
+        fitnessClassRepository.save(fitnessClass4);
+        fitnessClassRepository.save(fitnessClass5);
+
 
         System.out.println("Members loaded: " + memberRepository.findAll().size());
         System.out.println("Trainers loaded: " + trainerRepository.findAll().size());
+        System.out.println("FitnessClasses loaded: " +  fitnessClassRepository.findAll().size());
+
     }
 
 
