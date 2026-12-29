@@ -123,3 +123,10 @@ Date: 2026-12-22
 - Added BOOKED and CANCELLED booking statuses.
 - Assigned multiple bookings to one member.
 - Successfully passed all 28 existing unit tests.
+
+### Custom Exception Classes - 2026-12-29
+- Created ResourceNotFoundException for missing resources.
+- Created BadRequestException for invalid input.
+- Created ConflictException for business rule conflicts.
+- Extended RuntimeException to implement unchecked exceptions.
+- Used super(message) to pass error messages to the parent class.
