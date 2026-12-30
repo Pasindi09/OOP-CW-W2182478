@@ -136,3 +136,12 @@ Date: 2026-12-22
 - Implemented GlobalExceptionHandler using @RestControllerAdvice.
 - Mapped custom exceptions to HTTP 400, 404 and 409 status codes.
 - Used ResponseEntity to return error messages and HTTP statuses.
+
+### Member Service Implementation - 2026-12-30
+- Implemented CRUD operations in MemberService.
+- Added member input validation and duplicate ID prevention.
+- Reused validation logic through a private helper method.
+- Preserved member IDs during updates.
+- Prevented deletion of members with existing bookings.
+- Implemented nine service unit tests using Mockito.
+- All 37 tests passed successfully.
