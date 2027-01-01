@@ -172,3 +172,10 @@ Date: 2026-12-22
 - Added four Mockito tests for fitness class service validation.
 - Tested trainer existence, invalid capacity and booking constraints.
 - Added explanatory comments to improve code readability and understanding.
+
+### Booking Operations and Variant C Implementation - 2027-01-02
+- Implemented booking capacity and duplicate booking validation.
+- Added cancellation, attendance and member booking history operations.
+- Implemented switchable no-show penalty rules using interfaces and configuration.
+- Updated sample data to support no-show demonstrations.
+- Added six booking service tests and verified all 50 tests passed.
