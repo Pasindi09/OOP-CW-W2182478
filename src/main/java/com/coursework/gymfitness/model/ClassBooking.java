@@ -10,6 +10,7 @@ public class ClassBooking {
     private LocalDateTime bookingTime;
     private double penalty;
     private BookingStatus status;
+    private double potentialNoShowPenalty;
 
 public ClassBooking(){
 }
@@ -70,4 +71,14 @@ public ClassBooking(){
     public void setStatus(BookingStatus status) {
         this.status = status;
     }
+
+    public double getPotentialNoShowPenalty() {
+        return potentialNoShowPenalty;
+    }
+
+    public void setPotentialNoShowPenalty(double potentialNoShowPenalty) {
+        this.potentialNoShowPenalty = potentialNoShowPenalty;
+    }
+
+
 }

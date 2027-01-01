@@ -7,15 +7,18 @@ import com.coursework.gymfitness.repository.FitnessClassRepository;
 import com.coursework.gymfitness.exception.BadRequestException;
 import com.coursework.gymfitness.exception.ConflictException;
 import com.coursework.gymfitness.exception.ResourceNotFoundException;
+import com.coursework.gymfitness.rule.PenaltyRule;
 
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.ArrayList;
 
 @Service
 public class ClassBookingService {
 
+    private final PenaltyRule penaltyRule;
     private final ClassBookingRepository classBookingRepository;
     private final MemberRepository memberRepository;
     private final FitnessClassRepository fitnessClassRepository;
@@ -23,11 +26,13 @@ public class ClassBookingService {
     public ClassBookingService(
             ClassBookingRepository classBookingRepository,
             MemberRepository memberRepository,
-            FitnessClassRepository fitnessClassRepository) {
+            FitnessClassRepository fitnessClassRepository,
+            PenaltyRule penaltyRule) {
 
         this.classBookingRepository = classBookingRepository;
         this.memberRepository = memberRepository;
         this.fitnessClassRepository = fitnessClassRepository;
+        this.penaltyRule = penaltyRule;
     }
 
     public List<ClassBooking> getAllBookings() {
@@ -116,6 +121,102 @@ public class ClassBookingService {
         booking.setStatus(BookingStatus.BOOKED);
         booking.setPenalty(0.0);
 
+        // Calculates the potential no-show penalty using the selected rule.
+        booking.setPotentialNoShowPenalty(penaltyRule.calculatePenalty());
+
         return classBookingRepository.save(booking);
     }
+
+    public List<ClassBooking> getMemberBookingHistory(Long memberId) {
+
+        memberRepository.findById(memberId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Member not found with ID: " + memberId));
+
+        List<ClassBooking> bookings = new ArrayList<>();
+
+        // Collects all bookings belonging to the specified member.
+        for (ClassBooking booking : classBookingRepository.findAll()) {
+
+            if (booking.getMember().getId().equals(memberId)) {
+                bookings.add(booking);
+            }
+        }
+
+        return bookings;
+    }
+
+    public ClassBooking cancelBooking(Long id) {
+
+        ClassBooking booking = getBookingById(id);
+
+        if (booking.getStatus() != BookingStatus.BOOKED) {
+            throw new ConflictException(
+                    "Only active bookings can be cancelled");
+        }
+
+        if (!booking.getFitnessClass().getStartTime()
+                .isAfter(LocalDateTime.now())) {
+            throw new ConflictException(
+                    "Cannot cancel a class that has already started");
+        }
+
+        // Changes the status while preserving booking history.
+        booking.setStatus(BookingStatus.CANCELLED);
+
+        return classBookingRepository.save(booking);
+    }
+
+    public ClassBooking markNoShow(Long id) {
+
+        ClassBooking booking = getBookingById(id);
+
+        // Only active bookings can be marked as a no-show.
+        if (booking.getStatus() != BookingStatus.BOOKED) {
+            throw new ConflictException(
+                    "Only active bookings can be marked as no-show");
+        }
+
+        // Prevents applying a penalty before the class starts.
+        if (booking.getFitnessClass().getStartTime()
+                .isAfter(LocalDateTime.now())) {
+            throw new BadRequestException(
+                    "Cannot mark no-show before the class starts");
+        }
+
+        // Applies the penalty calculated when the booking was created.
+        booking.setStatus(BookingStatus.NO_SHOW);
+        booking.setPenalty(booking.getPotentialNoShowPenalty());
+
+        return classBookingRepository.save(booking);
+    }
+
+    public ClassBooking markAttendance(Long id) {
+
+        ClassBooking booking = getBookingById(id);
+
+        if (booking.getStatus() != BookingStatus.BOOKED) {
+            throw new ConflictException(
+                    "Only active bookings can be marked as attended");
+        }
+
+        // Prevents recording attendance before the class starts.
+        if (booking.getFitnessClass().getStartTime()
+                .isAfter(LocalDateTime.now())) {
+            throw new BadRequestException(
+                    "Cannot mark attendance before the class starts");
+        }
+
+        // Members who attend the class will not receive a no-show penalty.
+        booking.setStatus(BookingStatus.ATTENDED);
+        booking.setPenalty(0.0);
+
+        return classBookingRepository.save(booking);
+    }
+
+
+
+
+
+
 }
