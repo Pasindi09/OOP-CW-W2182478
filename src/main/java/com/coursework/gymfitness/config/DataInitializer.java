@@ -16,6 +16,7 @@ import com.coursework.gymfitness.model.ClassBooking;
 import com.coursework.gymfitness.model.BookingStatus;
 import com.coursework.gymfitness.repository.ClassBookingRepository;
 
+// Loads sample data into the in-memory repositories when the application starts.
 @Component
 public class DataInitializer implements CommandLineRunner {
 

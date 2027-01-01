@@ -171,7 +171,7 @@ public class MemberServiceTest {
 
         assertThrows(ConflictException.class,
                 () -> memberService.deleteMember(1L));
-
+        // Ensures invalid changes are never saved to the repository.
         verify(memberRepository, never()).deleteById(1L);
     }
 

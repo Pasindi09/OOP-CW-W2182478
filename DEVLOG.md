@@ -159,3 +159,16 @@ Date: 2026-12-22
 - Verified invalid specialization validation.
 - Verified prevention of deletion of assigned trainers.
 - Successfully passed all 40 tests.
+
+### Fitness Class Service Implementation - 2027-01-01
+- Implemented fitness class CRUD operations.
+- Added input validation and duplicate ID prevention.
+- Verified assigned trainers through TrainerRepository.
+- Prevented capacity reduction below existing active bookings.
+- Prevented deletion of fitness classes with existing bookings.
+- Successfully passed all 40 existing tests.
+
+### Fitness Class Service Testing and Code Documentation - 2027-01-01
+- Added four Mockito tests for fitness class service validation.
+- Tested trainer existence, invalid capacity and booking constraints.
+- Added explanatory comments to improve code readability and understanding.
