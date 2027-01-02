@@ -140,4 +140,13 @@ public class FitnessClassService {
 
         fitnessClassRepository.deleteById(id);
     }
+
+    public List<FitnessClass> searchFitnessClasses(String name) {
+
+        return fitnessClassRepository.findAll()
+                .stream()
+                .filter(fitnessClass -> fitnessClass.getName()
+                        .toLowerCase().contains(name.toLowerCase()))
+                .toList();
+    }
 }

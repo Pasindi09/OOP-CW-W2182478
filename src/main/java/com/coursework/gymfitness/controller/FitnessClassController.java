@@ -23,10 +23,16 @@ public class FitnessClassController {
         this.fitnessClassService = fitnessClassService;
     }
 
-    @Operation(summary = "Retrieve all fitness classes")
+    @Operation(summary = "Retrieve or search fitness classes")
     @GetMapping
-    public List<FitnessClass> getAllFitnessClasses() {
-        return fitnessClassService.getAllFitnessClasses();
+    public List<FitnessClass> getAllFitnessClasses(
+            @RequestParam(name = "name", required = false) String name) {
+
+        if (name == null || name.isBlank()) {
+            return fitnessClassService.getAllFitnessClasses();
+        }
+
+        return fitnessClassService.searchFitnessClasses(name);
     }
 
     @Operation(summary = "Retrieve a fitness class by ID")
