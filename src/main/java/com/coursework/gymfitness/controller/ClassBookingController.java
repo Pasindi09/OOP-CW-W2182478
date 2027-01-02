@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/bookings")
@@ -65,5 +66,11 @@ public class ClassBookingController {
     @PutMapping("/{id}/attendance")
     public ClassBooking markAttendance(@PathVariable("id") Long id) {
         return classBookingService.markAttendance(id);
+    }
+
+    @Operation(summary = "Retrieve booking statistics and total penalties")
+    @GetMapping("/summary")
+    public Map<String, Object> getBookingSummary() {
+        return classBookingService.getBookingSummary();
     }
 }

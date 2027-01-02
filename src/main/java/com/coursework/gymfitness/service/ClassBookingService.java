@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 @Service
 public class ClassBookingService {
@@ -212,6 +214,38 @@ public class ClassBookingService {
         booking.setPenalty(0.0);
 
         return classBookingRepository.save(booking);
+    }
+
+    public Map<String, Object> getBookingSummary() {
+
+        List<ClassBooking> bookings = classBookingRepository.findAll();
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+
+        summary.put("totalBookings", bookings.size());
+
+        summary.put("activeBookings", bookings.stream()
+                .filter(b -> b.getStatus() == BookingStatus.BOOKED)
+                .count());
+
+        summary.put("cancelledBookings", bookings.stream()
+                .filter(b -> b.getStatus() == BookingStatus.CANCELLED)
+                .count());
+
+        summary.put("attendedBookings", bookings.stream()
+                .filter(b -> b.getStatus() == BookingStatus.ATTENDED)
+                .count());
+
+        summary.put("noShowBookings", bookings.stream()
+                .filter(b -> b.getStatus() == BookingStatus.NO_SHOW)
+                .count());
+
+        // Calculates the total penalties actually applied.
+        summary.put("totalPenalties", bookings.stream()
+                .mapToDouble(ClassBooking::getPenalty)
+                .sum());
+
+        return summary;
     }
 
 
